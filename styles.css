@@ -657,9 +657,9 @@ main .memes { background: transparent; }
 @media (max-width:899px), (orientation:portrait) { body::before { background-position: center, 62% center; } }
 
 /* Expandable folder cards, following the DIREx card hierarchy. */
-#drive-dialog { width: min(48rem, calc(100vw - 1.5rem)); border: 1px solid #76543a; background: #191410; box-shadow: 0 2rem 6rem #000c; }
-#drive-dialog .dialog-header { background: #211a14; border-bottom-color: #63472f; }
-#drive-dialog .dialog-content { padding: 1.1rem 1.25rem 1.5rem; }
+:is(#drive-dialog, #search-dialog) { width: min(48rem, calc(100vw - 1.5rem)); border: 1px solid #76543a; background: #191410; box-shadow: 0 2rem 6rem #000c; }
+:is(#drive-dialog, #search-dialog) .dialog-header { background: #211a14; border-bottom-color: #63472f; }
+:is(#drive-dialog, #search-dialog) .dialog-content { padding: 1.1rem 1.25rem 1.5rem; }
 #drive-tree { display: grid; gap: .7rem; }
 #drive-tree .drive-folder { min-width: 0; margin: 0; border: 1px solid #594431; border-radius: .65rem; background: #211b16; box-shadow: none; overflow: hidden; }
 #drive-tree summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 54px; padding: .85rem 1rem; list-style: none; color: #eadfc9; font-size: 1rem; font-weight: 600; line-height: 1.4; cursor: pointer; }
@@ -675,7 +675,7 @@ main .memes { background: transparent; }
 #drive-tree .drive-open { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: .55rem .8rem; border: 1px solid #745136; border-radius: .4rem; background: #2b2017; color: #ecc18a; font-size: .85rem; font-weight: 600; text-decoration: none; }
 #drive-tree .drive-open:hover { background: #3c2a1b; color: #fff0d0; }
 @media (max-width:540px) {
-  #drive-dialog .dialog-content { padding: .8rem; }
+  :is(#drive-dialog, #search-dialog) .dialog-content { padding: .8rem; }
   #drive-tree summary { padding: .75rem .8rem; }
   #drive-tree .drive-children { padding: .5rem .45rem .6rem .65rem; }
 }
@@ -701,3 +701,9 @@ main .memes { background: transparent; }
 
 .elapsed-time { margin: .25rem 0; color: var(--parchment); font-size: clamp(1.2rem, 3.8vw, 1.7rem); line-height: 1.4; text-align: center; }
 .elapsed-time strong { color: var(--ember-light); font-size: 1.4em; font-variant-numeric: tabular-nums; }
+
+/* Notebook links use the same restrained bronze cards as the folder browser. */
+.notebook-list { display: grid; gap: .7rem; }
+.notebook-link { display: block; min-width: 0; min-height: 54px; padding: .85rem 1rem; border: 1px solid #594431; border-radius: .65rem; background: #211b16; color: #eadfc9; font-size: 1rem; font-weight: 600; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
+.notebook-link:hover { background: #2c221a; border-color: #ab8c65; }
+.notebook-link:focus-visible { outline-offset: 3px; }
