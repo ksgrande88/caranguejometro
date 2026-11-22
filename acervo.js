@@ -97,19 +97,3 @@ function addSharedMeme(item){
 }
 async function syncGallery(){try{const data=await api("/api/memes");data.items.forEach(addSharedMeme);}catch{/* Original gallery remains available offline. */}}
 syncGallery();setInterval(()=>{if(!document.hidden)syncGallery();},60000);
-const history=[];
-document.querySelector("#chat-form").addEventListener("submit",async e=>{
-  e.preventDefault();const input=document.querySelector("#chat-input"),status=document.querySelector("#chat-status"),button=e.target.querySelector("button");
-  const message=input.value.trim();if(!message)return;
-  const log=document.querySelector("#chat-log");
-  function bubble(text,role){const p=document.createElement("p");p.className=`chat-message ${role}`;p.textContent=text;log.append(p);p.scrollIntoView({block:"nearest"});}
-  bubble(message,"user");input.value="";button.disabled=true;status.textContent="Consultando o acervo…";
-  try{
-    const data=await api("/api/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history:history.slice(-8)})});
-    bubble(data.answer,"assistant");
-    const links=document.createElement("div");links.className="chat-sources";
-    for(const source of data.sources||[])links.append(safeLink(source.url,source.name));log.append(links);
-    history.push({role:"user",content:message},{role:"assistant",content:data.answer});status.textContent="";
-  }catch(error){status.textContent=error.message;input.value=message;}
-  finally{button.disabled=false;input.focus();}
-});
