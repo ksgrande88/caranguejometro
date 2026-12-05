@@ -770,3 +770,13 @@ main .memes { background: transparent; }
   #atlanticador-dialog .atl-slide figcaption { align-self: center; padding: .5rem .75rem; }
   #atlanticador-dialog .atl-content { gap: .4rem; padding-block: .5rem; }
 }
+
+/* Match the box to the screenshot instead of stretching a dark image stage. */
+@media (min-width: 601px) and (min-height: 561px) {
+  #atlanticador-dialog { width: min(56rem, calc(100vw - 1.5rem), max(34rem, calc((92svh - 26rem) * 2.19))); height: auto; }
+  #atlanticador-dialog .atl-content { flex: 0 1 auto; }
+  #atlanticador-dialog .atl-gallery, #atlanticador-dialog .atl-stage { flex: 0 0 auto; }
+  #atlanticador-dialog .atl-slide:not([hidden]) { display: block; height: auto; }
+  #atlanticador-dialog .atl-slide img { width: 100%; height: auto; aspect-ratio: auto; }
+}
+#atlanticador-dialog .atl-button { white-space: nowrap; }
