@@ -740,3 +740,33 @@ main .memes { background: transparent; }
   .atl-slide figcaption { min-height: 0; padding: .9rem; }
   .atl-controls { padding: .75rem .9rem .9rem; }
 }
+
+/* Fit the presentation to one viewport; the image yields space to text and actions. */
+#atlanticador-dialog { height: 92svh; max-height: 92svh; overflow: hidden; }
+#atlanticador-dialog .atl-header { flex: 0 0 auto; padding: .7rem 1rem; }
+#atlanticador-dialog .atl-content { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: .75rem 1rem; gap: .65rem; }
+#atlanticador-dialog .atl-intro { flex: 0 0 auto; margin: 0; line-height: 1.35; }
+#atlanticador-dialog .atl-gallery { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+#atlanticador-dialog .atl-stage { flex: 1 1 auto; min-height: 0; }
+#atlanticador-dialog .atl-slide:not([hidden]) { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; min-height: 0; }
+#atlanticador-dialog .atl-slide img { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: contain; }
+#atlanticador-dialog .atl-slide figcaption { min-height: 0; padding: .65rem .85rem .3rem; }
+#atlanticador-dialog .atl-slide h3 { margin-bottom: .3rem; }
+#atlanticador-dialog .atl-slide figcaption p { line-height: 1.35; }
+#atlanticador-dialog .atl-controls { flex: 0 0 auto; padding: .5rem .85rem; }
+#atlanticador-dialog .atl-footer { flex: 0 0 auto; margin: 0; gap: .6rem; }
+#atlanticador-dialog .atl-download p { margin-top: .3rem; }
+@media (max-width: 600px) {
+  #atlanticador-dialog .atl-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #atlanticador-dialog .atl-download { grid-column: 1 / -1; display: flex; align-items: center; gap: .65rem; }
+  #atlanticador-dialog .atl-download .atl-button { width: auto; flex: 1; }
+  #atlanticador-dialog .atl-download p { flex: 1; margin: 0; text-align: left; }
+  #atlanticador-dialog .atl-content { padding: .6rem; gap: .5rem; }
+  #atlanticador-dialog .atl-button { padding: .5rem .65rem; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #atlanticador-dialog .atl-header p, #atlanticador-dialog .atl-intro { display: none; }
+  #atlanticador-dialog .atl-slide:not([hidden]) { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  #atlanticador-dialog .atl-slide figcaption { align-self: center; padding: .5rem .75rem; }
+  #atlanticador-dialog .atl-content { gap: .4rem; padding-block: .5rem; }
+}
