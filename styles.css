@@ -707,3 +707,36 @@ main .memes { background: transparent; }
 .notebook-link { display: block; min-width: 0; min-height: 54px; padding: .85rem 1rem; border: 1px solid #594431; border-radius: .65rem; background: #211b16; color: #eadfc9; font-size: 1rem; font-weight: 600; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
 .notebook-link:hover { background: #2c221a; border-color: #ab8c65; }
 .notebook-link:focus-visible { outline-offset: 3px; }
+
+/* Atlanticador presentation: slate glass, silver frame and gold controls. */
+#atlanticador-dialog { width: min(78rem, calc(100vw - 1.5rem)); max-height: 92svh; border: 2px solid #d5dce6; border-radius: 1.25rem; color: #f0f3f7; background: linear-gradient(145deg, #223a52f5 0%, #293b50f5 48%, #633340f5 100%); box-shadow: inset 0 0 0 2px #ffffff2b, 0 1.5rem 5rem #000b; font-family: Arial, sans-serif; }
+#atlanticador-dialog .atl-header { padding: 1rem 1.4rem; border-bottom: 1px solid #c1cad343; background: #ffffff06; }
+#atlanticador-dialog h2 { color: #f3f5f8; font: 700 clamp(1.25rem, 3vw, 1.8rem) Arial, sans-serif; letter-spacing: .08em; }
+.atl-header p { margin: .4rem 0 0; color: #d0d8e3; font-size: .875rem; line-height: 1.4; }
+#atlanticador-dialog .close-dialog { border: 1px solid #cbd5e1; border-radius: .5rem; background: #122b3ec9; font-size: 1.6rem; flex-shrink: 0; }
+#atlanticador-dialog .atl-content { padding: 1rem 1.4rem 1.25rem; }
+.atl-intro { margin: 0 0 1rem; max-width: 65rem; color: #e0e7ef; font-size: 1rem; line-height: 1.55; }
+.atl-gallery { min-width: 0; border: 1px solid #c4ced74d; border-radius: .75rem; background: #0d203355; overflow: hidden; }
+.atl-slide { margin: 0; }
+.atl-slide[hidden] { display: none; }
+.atl-slide img { display: block; width: 100%; height: auto; aspect-ratio: 1534 / 700; object-fit: contain; background: #101c2b; }
+.atl-slide figcaption { padding: 1rem 1.1rem .5rem; min-height: 7rem; }
+.atl-slide h3 { margin: 0 0 .5rem; color: #f4dc9c; font-size: 1.125rem; line-height: 1.3; }
+.atl-slide figcaption p { margin: 0; color: #e0e7ef; font-size: 1rem; line-height: 1.5; }
+.atl-controls { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1.1rem 1rem; }
+#atl-count { color: #dce5ee; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.atl-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .7rem 1rem; border: 1px solid #bbc5d09c; border-radius: .5rem; background: linear-gradient(#344b60, #162a3d); color: #f1f5f9; font: 600 1rem Arial, sans-serif; text-decoration: none; cursor: pointer; text-align: center; line-height: 1.3; }
+.atl-button:hover { border-color: #f4d38a; background: #34536c; }
+#atlanticador-dialog :focus-visible { outline: 2px solid #f2d084; outline-offset: 3px; }
+.atl-primary { background: linear-gradient(#f5dfa3, #d5af58); color: #172c3d; border-color: #f8e5af; }
+.atl-primary:hover { color: #122538; background: #f5dfa3; }
+.atl-footer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: .75rem; margin-top: 1.2rem; }
+.atl-download .atl-button { width: 100%; }
+.atl-download p { margin: .5rem 0 0; color: #d0d8e3; font-size: .875rem; line-height: 1.4; text-align: center; }
+#atlanticador-dialog button:disabled { opacity: .6; cursor: default; }
+@media (max-width: 600px) {
+  #atlanticador-dialog .atl-header, #atlanticador-dialog .atl-content { padding: .9rem; }
+  .atl-footer { grid-template-columns: 1fr; }
+  .atl-slide figcaption { min-height: 0; padding: .9rem; }
+  .atl-controls { padding: .75rem .9rem .9rem; }
+}

@@ -12,10 +12,11 @@
     <title>Caranguejômetro</title>
     <link rel="preload" href="assets/insignia-1.1.webp" as="image" />
     <link rel="preload" href="assets/memes/meme-01.webp" as="image" />
-    <link rel="stylesheet" href="styles.css?v=20261122-oraculo" />
+    <link rel="stylesheet" href="styles.css?v=20261204-atlanticador" />
     <script src="config.js?v=20261108" defer></script>
     <script src="app.js?v=20261204-ciclo-anual" defer></script>
     <script src="acervo.js?v=20261122-oraculo" defer></script>
+    <script src="atlanticador.js?v=20261204" defer></script>
   </head>
   <body>
     <main>
@@ -50,7 +51,7 @@
         </p>
         <nav class="card-actions" aria-label="Acervo da turma">
           <button class="action-button" data-dialog="drive-dialog" type="button">Drive da Turma <span aria-hidden="true">↗</span></button>
-          <a class="action-button" href="https://[2804:14d:5c6f:f2cc:54f4:1cf4:6254:665f]/" target="_blank" rel="noopener noreferrer" style="text-decoration: none">Atlanticador <span aria-hidden="true">↗</span></a>
+          <button class="action-button" data-dialog="atlanticador-dialog" type="button">Atlanticador</button>
           <button class="action-button" data-dialog="search-dialog" type="button">Buscar no Acervo <span aria-hidden="true">⌕</span></button>
         </nav>
       </section>
@@ -73,6 +74,55 @@
         <div class="carousel-timer" aria-hidden="true"><span id="carousel-timer-fill"></span></div>
       </section>
     </main>
+
+    <dialog id="atlanticador-dialog" class="atl-dialog" aria-labelledby="atlanticador-title">
+      <header class="dialog-header atl-header">
+        <div><h2 id="atlanticador-title">ATLANTICADOR</h2><p>Planejamento e condução de exercícios</p></div>
+        <button class="close-dialog" aria-label="Fechar apresentação do Atlanticador" type="button">×</button>
+      </header>
+      <div class="dialog-content atl-content">
+        <p class="atl-intro">Conheça o Atlanticador: carta de situação, montagem de cenários, edição de normas de comando e simulação de confrontos.</p>
+        <section class="atl-gallery" aria-label="Telas do Atlanticador" aria-roledescription="carrossel" tabindex="0">
+          <div class="atl-stage">
+            <figure class="atl-slide" aria-label="1 de 6">
+              <img data-src="assets/atlanticador/inicial.webp" alt="Tela inicial" width="1534" height="700" decoding="async">
+              <figcaption><h3>Tela inicial</h3><p>A tela inicial permite acessar o ambiente de testes para experimentar o Atlanticador e conhecer um exemplo do ambiente AZUVER 2026.</p></figcaption>
+            </figure>
+            <figure class="atl-slide" hidden aria-label="2 de 6">
+              <img data-src="assets/atlanticador/azuver-2026.webp" alt="Ambiente AZUVER 2026" width="1534" height="700" decoding="async">
+              <figcaption><h3>Ambiente AZUVER 2026</h3><p>Exemplo da carta de situação do exercício AZUVER, com camadas dos partidos Azul e Vermelho, unidades e efeitos representados no mapa.</p></figcaption>
+            </figure>
+            <figure class="atl-slide" hidden aria-label="3 de 6">
+              <img data-src="assets/atlanticador/administrador.webp" alt="Cadastro inicial do administrador" width="1534" height="700" decoding="async">
+              <figcaption><h3>Cadastro inicial do administrador</h3><p>Na criação de um cenário, o primeiro administrador define o nome do exercício e suas credenciais para iniciar a configuração do ambiente.</p></figcaption>
+            </figure>
+            <figure class="atl-slide" hidden aria-label="4 de 6">
+              <img data-src="assets/atlanticador/normas-de-comando.webp" alt="Edição de normas de comando" width="1534" height="700" decoding="async">
+              <figcaption><h3>Edição de normas de comando</h3><p>Exemplo das ferramentas de edição de normas de comando, com símbolos, linhas, áreas e inscrições sobre a carta de situação.</p></figcaption>
+            </figure>
+            <figure class="atl-slide" hidden aria-label="5 de 6">
+              <img data-src="assets/atlanticador/operadores.webp" alt="Inclusão de operadores" width="1534" height="700" decoding="async">
+              <figcaption><h3>Inclusão de operadores</h3><p>A importação por arquivo CSV permite cadastrar operadores e organizar os participantes do exercício. A mesma área oferece importação de unidades.</p></figcaption>
+            </figure>
+            <figure class="atl-slide" hidden aria-label="6 de 6">
+              <img data-src="assets/atlanticador/confrontos.webp" alt="Motor de confrontos" width="1534" height="700" decoding="async">
+              <figcaption><h3>Motor de confrontos</h3><p>Exemplo da simulação de um confronto, com comparação de modelos de cálculo, degradação das tropas e memória dos fatores considerados.</p></figcaption>
+            </figure>
+          </div>
+          <div class="atl-controls">
+            <button id="atl-prev" class="atl-button" type="button" aria-label="Tela anterior">Anterior</button>
+            <span id="atl-count" role="status" aria-live="polite" aria-atomic="true">1 / 6</span>
+            <button id="atl-next" class="atl-button" type="button" aria-label="Próxima tela">Próxima</button>
+          </div>
+        </section>
+        <footer class="atl-footer" aria-label="Acessar o projeto">
+          <a class="atl-button atl-primary" href="https://[2804:14d:5c6f:f2cc:54f4:1cf4:6254:665f]/" target="_blank" rel="noopener noreferrer">Acessar Atlanticador</a>
+          <a class="atl-button" href="https://github.com/ksgrande88/atlanticador" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+          <div class="atl-download"><button class="atl-button" type="button" disabled aria-describedby="atl-download-note">Baixar projeto (.zip)</button><p id="atl-download-note">Arquivo compactado em breve.</p></div>
+        </footer>
+      </div>
+    </dialog>
+
     <dialog id="drive-dialog" aria-labelledby="drive-title">
       <header class="dialog-header"><h2 id="drive-title">Drive da Turma</h2><button class="close-dialog" aria-label="Fechar" type="button">×</button></header>
       <div class="dialog-content"><p class="dialog-intro">Expanda as pastas para navegar pelo acervo.</p><div class="speech-actions">
