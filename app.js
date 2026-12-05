@@ -22,10 +22,24 @@ function updateCountdown() {
     graduated = isGraduated;
     timePrefix.textContent = graduated ? "QEMA há" : "Faltam";
     timeGrid.setAttribute("aria-label", graduated ? "Tempo como QEMA" : "Tempo restante");
-    dial.setAttribute("aria-label", graduated ? "CCEM concluído" : "Progresso até a conclusão do CCEM");
+    dial.setAttribute("aria-label", graduated ? "Progresso anual como QEMA, no sentido horário, a partir de 19 de novembro" : "Progresso até a conclusão do CCEM");
   }
-  const elapsed = Math.min(Math.max(now - START, 0), TARGET - START);
-  const progress = elapsed / (TARGET - START);
+  let progress;
+  if (isGraduated) {
+    // Annual cycles anchored to graduation at 19:00 in Brasilia (UTC-03).
+    // Calendar anniversaries account for leap years.
+    let year = new Date(now).getUTCFullYear();
+    let cycleStart = Date.UTC(year, 10, 19, 22);
+    if (now < cycleStart) {
+      year -= 1;
+      cycleStart = Date.UTC(year, 10, 19, 22);
+    }
+    const cycleEnd = Date.UTC(year + 1, 10, 19, 22);
+    progress = (now - cycleStart) / (cycleEnd - cycleStart);
+  } else {
+    const elapsed = Math.min(Math.max(now - START, 0), TARGET - START);
+    progress = elapsed / (TARGET - START);
+  }
   const angle = `${(progress * 360).toFixed(3)}deg`;
 
   dial.style.setProperty("--progress-angle", angle);
