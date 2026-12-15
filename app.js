@@ -101,6 +101,8 @@ const timerFill = document.querySelector("#carousel-timer-fill");
 const previousButton = document.querySelector("#prev");
 const nextButton = document.querySelector("#next");
 const slides = [];
+const galleryLoaders = new WeakMap();
+const galleryRequests = new WeakSet();
 let current = 0;
 let autoTimer;
 let progressAnimation;
@@ -146,15 +148,32 @@ function renderCarousel() {
     const visible = index === current || index === previous || index === next;
     slide.hidden = !visible;
     if (visible) {
-      slide.querySelectorAll("img[data-src]").forEach((image) => {
-        if (!image.hasAttribute("src")) image.src = image.dataset.src;
+      slide.querySelectorAll("img").forEach((image) => {
+        if (image.hasAttribute("src")) return;
+        const source = galleryLoaders.get(image);
+        if (!source) {
+          if (image.dataset.src) image.src = image.dataset.src;
+          return;
+        }
+        if (galleryRequests.has(image)) return;
+        galleryRequests.add(image);
+        source().then(url => {
+          image.src = url;
+          slideGroups[index][0] = url;
+          if (index === current) updateAmbient();
+        }).catch(() => {}).finally(() => galleryRequests.delete(image));
       });
     }
     slide.setAttribute("aria-hidden", index === current ? "false" : "true");
   });
 
   countElement.textContent = `${pad(current + 1)} / ${MEME_COUNT}`;
-  ambient.style.backgroundImage = `url("${slideGroups[current][0]}")`;
+  updateAmbient();
+}
+
+function updateAmbient() {
+  const source = slideGroups[current][0];
+  ambient.style.backgroundImage = source ? `url("${source}")` : "";
 }
 
 function startAuto() {
@@ -226,11 +245,13 @@ window.addGalleryImage = function (source, caption) {
   const figure = document.createElement("figure");
   figure.className = "slide";
   const image = document.createElement("img");
-  image.src = source; image.alt = caption || "Meme enviado pela turma";
+  if (typeof source === "function") galleryLoaders.set(image, source);
+  else image.dataset.src = source;
+  image.alt = caption || "Meme enviado pela turma";
   image.decoding = "async"; image.loading = "lazy"; image.draggable = false;
   figure.append(image); stage.append(figure); slides.push(figure);
-  slideGroups.push([source]); MEME_COUNT = slideGroups.length;
+  slideGroups.push([typeof source === "string" ? source : ""]);
+  MEME_COUNT = slideGroups.length;
   renderCarousel();
 };
 window.showLatestMeme = function () { current = MEME_COUNT - 1; renderCarousel(); startAuto(); };
-

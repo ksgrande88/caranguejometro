@@ -57,6 +57,36 @@ function renderFolders(parent, container, ancestors) {
     }); container.append(details);
   }
 }
+const galleryUsesAppsScript = new URL(apiBase || location.href).hostname === "script.google.com";
+
+async function galleryRequest(action, {id, image, caption} = {}) {
+  if (!galleryUsesAppsScript) {
+    return image ? api(`/api/memes?caption=${encodeURIComponent(caption)}`, {
+      method: "POST", headers: {"Content-Type": "image/webp"}, body: image
+    }) : api("/api/memes");
+  }
+  if (!window.ACERVO_CONFIG?.serviceEnabled) throw new Error("O serviço da galeria está indisponível.");
+  const url = new URL(apiBase);
+  url.searchParams.set("gallery", action);
+  if (id) url.searchParams.set("id", id);
+  const options = image ? {method: "POST", body: JSON.stringify({image: await galleryBase64(image), caption})} : {};
+  const response = await fetch(url, {...options, credentials: "omit", signal: AbortSignal.timeout(30000)});
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data || data.error) {
+    throw new Error(data?.error || "O serviço da galeria está indisponível.");
+  }
+  return data;
+}
+
+function galleryBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Não foi possível ler a imagem."));
+    reader.onload = () => resolve(reader.result.split(",")[1]);
+    reader.readAsDataURL(blob);
+  });
+}
+
 let convertedFile, previewURL, conversionVersion = 0;
 const fileInput=document.querySelector("#meme-file"), uploadStatus=document.querySelector("#upload-status"), uploadSubmit=document.querySelector("#upload-submit"), preview=document.querySelector("#upload-preview");
 fileInput.addEventListener("change", async () => {
@@ -74,6 +104,9 @@ fileInput.addEventListener("change", async () => {
     canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height); bitmap.close();
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",.88));
     if(!blob || blob.type!=="image/webp")throw new Error("Este navegador não conseguiu converter para WebP.");
+    if(galleryUsesAppsScript && blob.size > 3 * 1024 * 1024) {
+      throw new Error("A imagem convertida deve ter até 3 MB. Escolha uma imagem menor.");
+    }
     if(version!==conversionVersion)return;
     convertedFile=blob;previewURL=URL.createObjectURL(blob);preview.src=previewURL;preview.hidden=false;uploadSubmit.disabled=false;
     uploadStatus.textContent=`Pronto para enviar · WebP · ${Math.ceil(blob.size/1024)} KB`;
@@ -84,7 +117,8 @@ document.querySelector("#upload-form").addEventListener("submit", async e=>{
   uploadSubmit.disabled=true;fileInput.disabled=true;uploadStatus.textContent="Enviando para a galeria da turma…";
   try {
     const caption=document.querySelector("#meme-caption").value.trim();
-    const data=await api(`/api/memes?caption=${encodeURIComponent(caption)}`,{method:"POST",headers:{"Content-Type":"image/webp"},body:convertedFile});
+    const data = await galleryRequest("upload", {image: convertedFile, caption});
+    if (!data || !/^[a-f0-9]{64}$/.test(data.id)) throw new Error("O serviço não confirmou o envio.");
     addSharedMeme(data);window.showLatestMeme();uploadStatus.textContent="Meme incluído na galeria da turma.";convertedFile=null;
     e.target.reset();preview.hidden=true;if(previewURL)URL.revokeObjectURL(previewURL);
   }catch(error){uploadStatus.textContent=error.message;uploadSubmit.disabled=false;}
@@ -92,8 +126,16 @@ document.querySelector("#upload-form").addEventListener("submit", async e=>{
 });
 const sharedIds=new Set();
 function addSharedMeme(item){
-  if(!/^[a-f0-9]{64}$/.test(item.id)||sharedIds.has(item.id))return;
-  sharedIds.add(item.id);window.addGalleryImage(apiURL(`/media/${item.id}.webp`),item.caption);
+  if(!item || !/^[a-f0-9]{64}$/.test(item.id)||sharedIds.has(item.id))return;
+  sharedIds.add(item.id);
+  const source = galleryUsesAppsScript ? async () => {
+    const {image} = await galleryRequest("image", {id: item.id});
+    if (typeof image !== "string" || !/^[A-Za-z0-9+/]+={0,2}$/.test(image)) {
+      throw new Error("Imagem da galeria inválida.");
+    }
+    return `data:image/webp;base64,${image}`;
+  } : apiURL(`/media/${item.id}.webp`);
+  window.addGalleryImage(source, item.caption);
 }
-async function syncGallery(){try{const data=await api("/api/memes");data.items.forEach(addSharedMeme);}catch{/* Original gallery remains available offline. */}}
+async function syncGallery(){try{const data=await galleryRequest("list");if(Array.isArray(data.items))data.items.forEach(addSharedMeme);}catch{/* Original gallery remains available offline. */}}
 syncGallery();setInterval(()=>{if(!document.hidden)syncGallery();},60000);
